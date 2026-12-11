@@ -7,7 +7,7 @@ import { mockServerPool } from "../mock-server/MockServerPool";
 describe("Contacts", () => {
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
 
         const rawResponseBody = {
             description: "Friend from work",
@@ -34,7 +34,7 @@ describe("Contacts", () => {
 
     test("get (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
 
         const rawResponseBody = { key: "value" };
         server.mockEndpoint().get("/contacts").respondWith().statusCode(400).jsonBody(rawResponseBody).build();
@@ -46,7 +46,7 @@ describe("Contacts", () => {
 
     test("get (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
 
         const rawResponseBody = { error: "error" };
         server.mockEndpoint().get("/contacts").respondWith().statusCode(401).jsonBody(rawResponseBody).build();
@@ -58,7 +58,7 @@ describe("Contacts", () => {
 
     test("get (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
 
         const rawResponseBody = { error: "error" };
         server.mockEndpoint().get("/contacts").respondWith().statusCode(403).jsonBody(rawResponseBody).build();
@@ -70,7 +70,7 @@ describe("Contacts", () => {
 
     test("get (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
 
         const rawResponseBody = { key: "value" };
         server.mockEndpoint().get("/contacts").respondWith().statusCode(404).jsonBody(rawResponseBody).build();
@@ -82,7 +82,7 @@ describe("Contacts", () => {
 
     test("get (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
 
         const rawResponseBody = { error: "error" };
         server.mockEndpoint().get("/contacts").respondWith().statusCode(500).jsonBody(rawResponseBody).build();
@@ -94,7 +94,7 @@ describe("Contacts", () => {
 
     test("create (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { id: "co_1234567890" };
         server
@@ -116,7 +116,7 @@ describe("Contacts", () => {
 
     test("create (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { key: "value" };
         server
@@ -137,7 +137,7 @@ describe("Contacts", () => {
 
     test("create (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -158,7 +158,7 @@ describe("Contacts", () => {
 
     test("create (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -179,7 +179,7 @@ describe("Contacts", () => {
 
     test("create (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -200,7 +200,7 @@ describe("Contacts", () => {
 
     test("update (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
             description: "Retired",
             email: "alvaroopedtech@pinnacle.sh",
@@ -232,7 +232,7 @@ describe("Contacts", () => {
 
     test("update (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { id: "id" };
         const rawResponseBody = { key: "value" };
         server
@@ -253,7 +253,7 @@ describe("Contacts", () => {
 
     test("update (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { id: "id" };
         const rawResponseBody = { error: "error" };
         server
@@ -274,7 +274,7 @@ describe("Contacts", () => {
 
     test("update (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { id: "id" };
         const rawResponseBody = { error: "error" };
         server
@@ -295,7 +295,7 @@ describe("Contacts", () => {
 
     test("update (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { id: "id" };
         const rawResponseBody = { key: "value" };
         server
@@ -316,7 +316,7 @@ describe("Contacts", () => {
 
     test("update (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { id: "id" };
         const rawResponseBody = { error: "error" };
         server
@@ -337,7 +337,7 @@ describe("Contacts", () => {
 
     test("list (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = {
             data: [
@@ -397,7 +397,7 @@ describe("Contacts", () => {
 
     test("list (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
         server
@@ -416,7 +416,7 @@ describe("Contacts", () => {
 
     test("list (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = { error: "error" };
         server
@@ -435,7 +435,7 @@ describe("Contacts", () => {
 
     test("list (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = { error: "error" };
         server
