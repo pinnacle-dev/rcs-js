@@ -52,8 +52,8 @@ export class Participants {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .voice,
                 `conferences/${core.url.encodePathParam(id)}/participants`,
             ),
             method: "GET",
@@ -173,8 +173,8 @@ export class Participants {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .voice,
                 `conferences/${core.url.encodePathParam(id)}/participants`,
             ),
             method: "POST",
@@ -274,8 +274,8 @@ export class Participants {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .voice,
                 `conferences/${core.url.encodePathParam(id)}/participants/${core.url.encodePathParam(participant)}`,
             ),
             method: "GET",
@@ -369,8 +369,8 @@ export class Participants {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .voice,
                 `conferences/${core.url.encodePathParam(id)}/participants/${core.url.encodePathParam(participant)}`,
             ),
             method: "DELETE",
@@ -478,8 +478,8 @@ export class Participants {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .voice,
                 `conferences/${core.url.encodePathParam(id)}/participants/${core.url.encodePathParam(participant)}`,
             ),
             method: "PATCH",

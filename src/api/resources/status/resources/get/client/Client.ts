@@ -52,8 +52,8 @@ export class Get {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `status/brand/${core.url.encodePathParam(brandId)}`,
             ),
             method: "GET",
@@ -153,8 +153,8 @@ export class Get {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `status/toll-free-campaign/${core.url.encodePathParam(campaignId)}`,
             ),
             method: "GET",
@@ -256,8 +256,8 @@ export class Get {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `status/dlc-campaign/${core.url.encodePathParam(campaignId)}`,
             ),
             method: "GET",
@@ -359,8 +359,8 @@ export class Get {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `status/rcs-campaign/${core.url.encodePathParam(campaignId)}`,
             ),
             method: "GET",
@@ -464,8 +464,8 @@ export class Get {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `status/phone-number/${core.url.encodePathParam(phoneNumber)}`,
             ),
             method: "GET",
