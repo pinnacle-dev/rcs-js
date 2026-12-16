@@ -56,8 +56,8 @@ export class TollFree {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/toll-free/autofill",
             ),
             method: "POST",
@@ -157,8 +157,8 @@ export class TollFree {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `campaigns/toll-free/${core.url.encodePathParam(campaignId)}`,
             ),
             method: "GET",
@@ -257,8 +257,8 @@ export class TollFree {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `campaigns/toll-free/submit/${core.url.encodePathParam(campaignId)}`,
             ),
             method: "POST",
@@ -326,7 +326,7 @@ export class TollFree {
      * <Note>
      * **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
      *
-     * **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+     * **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
      *
      * All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/toll-free/submit).
      *
@@ -395,8 +395,8 @@ export class TollFree {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/toll-free",
             ),
             method: "POST",
@@ -498,8 +498,8 @@ export class TollFree {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/toll-free/validate",
             ),
             method: "POST",
@@ -594,8 +594,8 @@ export class TollFree {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/toll-free/list",
             ),
             method: "POST",

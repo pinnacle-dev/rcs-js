@@ -66,8 +66,8 @@ export class Contacts {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "contacts",
             ),
             method: "GET",
@@ -162,8 +162,8 @@ export class Contacts {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "contacts",
             ),
             method: "POST",
@@ -264,8 +264,8 @@ export class Contacts {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "contacts",
             ),
             method: "PUT",
@@ -360,8 +360,8 @@ export class Contacts {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "contacts/list",
             ),
             method: "POST",

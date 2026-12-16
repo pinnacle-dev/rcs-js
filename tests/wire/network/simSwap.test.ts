@@ -7,7 +7,7 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("SimSwap", () => {
     test("check (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "+14155550123", periodHours: 240 };
         const rawResponseBody = {
             requestId: "nar_1234567890ABCDEF",
@@ -38,7 +38,7 @@ describe("SimSwap", () => {
 
     test("check (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { key: "value" };
         server
@@ -59,7 +59,7 @@ describe("SimSwap", () => {
 
     test("check (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -80,7 +80,7 @@ describe("SimSwap", () => {
 
     test("check (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -101,7 +101,7 @@ describe("SimSwap", () => {
 
     test("check (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server

@@ -99,8 +99,8 @@ export class Messages {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `messages/${core.url.encodePathParam(id)}`,
             ),
             method: "GET",
@@ -202,8 +202,8 @@ export class Messages {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "messages/react",
             ),
             method: "POST",
@@ -308,8 +308,8 @@ export class Messages {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "messages/list",
             ),
             method: "POST",

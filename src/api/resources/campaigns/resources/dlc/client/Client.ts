@@ -56,8 +56,8 @@ export class Dlc {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/dlc/autofill",
             ),
             method: "POST",
@@ -152,8 +152,8 @@ export class Dlc {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `campaigns/dlc/${core.url.encodePathParam(campaignId)}`,
             ),
             method: "GET",
@@ -251,8 +251,8 @@ export class Dlc {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 `campaigns/dlc/submit/${core.url.encodePathParam(campaignId)}`,
             ),
             method: "POST",
@@ -320,7 +320,7 @@ export class Dlc {
      * <Note>
      * **To create a new campaign:** Omit `campaignId` — one will be generated automatically.
      *
-     * **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request.body.brand) field.
+     * **Before you start:** Create a [brand](/api-reference/brands/upsert) first — you'll need its `id` for the [`brand`](#request-body.applicationjson.body.brand) field.
      *
      * All fields are **required** unless specified otherwise, and will be validated when [submitted](/api-reference/campaigns/10-dlc/submit).
      *
@@ -395,8 +395,8 @@ export class Dlc {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/dlc",
             ),
             method: "POST",
@@ -498,8 +498,8 @@ export class Dlc {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/dlc/validate",
             ),
             method: "POST",
@@ -592,8 +592,8 @@ export class Dlc {
         const _response = await core.fetcher({
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)) ??
-                    environments.PinnacleEnvironment.Default,
+                    ((await core.Supplier.get(this._options.environment)) ?? environments.PinnacleEnvironment.Default)
+                        .base,
                 "campaigns/dlc/list",
             ),
             method: "POST",

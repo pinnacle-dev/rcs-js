@@ -7,7 +7,7 @@ import { mockServerPool } from "../../mock-server/MockServerPool";
 describe("SilentAuth", () => {
     test("start (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "+14155550123", clientRef: "user_123" };
         const rawResponseBody = {
             format: "hosted",
@@ -38,7 +38,7 @@ describe("SilentAuth", () => {
 
     test("start (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "+14155550123", clientRef: "user_123", format: "json" };
         const rawResponseBody = {
             format: "hosted",
@@ -70,7 +70,7 @@ describe("SilentAuth", () => {
 
     test("start (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "+14155550123", clientRef: "user_123" };
         const rawResponseBody = {
             format: "hosted",
@@ -101,7 +101,7 @@ describe("SilentAuth", () => {
 
     test("start (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "+14155550123", clientRef: "user_123" };
         const rawResponseBody = {
             format: "json",
@@ -132,7 +132,7 @@ describe("SilentAuth", () => {
 
     test("start (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { key: "value" };
         server
@@ -153,7 +153,7 @@ describe("SilentAuth", () => {
 
     test("start (6)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -174,7 +174,7 @@ describe("SilentAuth", () => {
 
     test("start (7)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -195,7 +195,7 @@ describe("SilentAuth", () => {
 
     test("start (8)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { phoneNumber: "phoneNumber" };
         const rawResponseBody = { error: "error" };
         server
@@ -216,7 +216,7 @@ describe("SilentAuth", () => {
 
     test("check (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { code: "abc123" };
         const rawResponseBody = { requestId: "nar_1234567890ABCDEF", status: "completed" };
         server
@@ -239,7 +239,7 @@ describe("SilentAuth", () => {
 
     test("check (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { code: "x" };
         const rawResponseBody = { key: "value" };
         server
@@ -260,7 +260,7 @@ describe("SilentAuth", () => {
 
     test("check (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { code: "x" };
         const rawResponseBody = { error: "error" };
         server
@@ -281,7 +281,7 @@ describe("SilentAuth", () => {
 
     test("check (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { code: "x" };
         const rawResponseBody = { error: "error" };
         server
@@ -302,7 +302,7 @@ describe("SilentAuth", () => {
 
     test("check (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { code: "x" };
         const rawResponseBody = { error: "error" };
         server

@@ -7,7 +7,7 @@ import { mockServerPool } from "../mock-server/MockServerPool";
 describe("Webhooks", () => {
     test("get (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {
             identifiers: [
                 "https://www.pinnacle.sh/payment",
@@ -69,7 +69,7 @@ describe("Webhooks", () => {
 
     test("get (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { identifiers: ["identifiers", "identifiers"] };
         const rawResponseBody = { key: "value" };
         server
@@ -90,7 +90,7 @@ describe("Webhooks", () => {
 
     test("get (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { identifiers: ["identifiers", "identifiers"] };
         const rawResponseBody = { error: "error" };
         server
@@ -111,7 +111,7 @@ describe("Webhooks", () => {
 
     test("get (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { identifiers: ["identifiers", "identifiers"] };
         const rawResponseBody = { error: "error" };
         server
@@ -132,7 +132,7 @@ describe("Webhooks", () => {
 
     test("get (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { identifiers: ["identifiers", "identifiers"] };
         const rawResponseBody = { error: "error" };
         server
@@ -153,7 +153,7 @@ describe("Webhooks", () => {
 
     test("list (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = {
             data: [
@@ -218,7 +218,7 @@ describe("Webhooks", () => {
 
     test("list (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = { key: "value" };
         server
@@ -237,7 +237,7 @@ describe("Webhooks", () => {
 
     test("list (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = { error: "error" };
         server
@@ -256,7 +256,7 @@ describe("Webhooks", () => {
 
     test("list (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = {};
         const rawResponseBody = { error: "error" };
         server
@@ -275,7 +275,7 @@ describe("Webhooks", () => {
 
     test("attach (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { senders: ["+14155551234", "agent_abc123"] };
         const rawResponseBody = {
             webhook: {
@@ -325,7 +325,7 @@ describe("Webhooks", () => {
 
     test("attach (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { senders: ["senders", "senders"] };
         const rawResponseBody = { key: "value" };
         server
@@ -346,7 +346,7 @@ describe("Webhooks", () => {
 
     test("attach (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { senders: ["senders", "senders"] };
         const rawResponseBody = { error: "error" };
         server
@@ -367,7 +367,7 @@ describe("Webhooks", () => {
 
     test("attach (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { senders: ["senders", "senders"] };
         const rawResponseBody = { key: "value" };
         server
@@ -388,7 +388,7 @@ describe("Webhooks", () => {
 
     test("attach (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { senders: ["senders", "senders"] };
         const rawResponseBody = { error: "error" };
         server
@@ -409,7 +409,7 @@ describe("Webhooks", () => {
 
     test("detach (1)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { webhookId: "webhookId", senders: ["+14155551234", "agent_abc123"] };
         const rawResponseBody = {
             webhookId: "wh_1234567890",
@@ -443,7 +443,7 @@ describe("Webhooks", () => {
 
     test("detach (2)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { webhookId: "x", senders: ["senders", "senders"] };
         const rawResponseBody = { key: "value" };
         server
@@ -465,7 +465,7 @@ describe("Webhooks", () => {
 
     test("detach (3)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { webhookId: "x", senders: ["senders", "senders"] };
         const rawResponseBody = { error: "error" };
         server
@@ -487,7 +487,7 @@ describe("Webhooks", () => {
 
     test("detach (4)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { webhookId: "x", senders: ["senders", "senders"] };
         const rawResponseBody = { key: "value" };
         server
@@ -509,7 +509,7 @@ describe("Webhooks", () => {
 
     test("detach (5)", async () => {
         const server = mockServerPool.createServer();
-        const client = new PinnacleClient({ apiKey: "test", environment: server.baseUrl });
+        const client = new PinnacleClient({ apiKey: "test", baseUrl: server.baseUrl });
         const rawRequestBody = { webhookId: "x", senders: ["senders", "senders"] };
         const rawResponseBody = { error: "error" };
         server
